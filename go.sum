@@ -54,8 +54,8 @@ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZb
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/promptrails/guardrails v0.3.5 h1:QvhkESs0Ee6+Sv/+jEHerOAoSZ6YA80KAuqq193AiWg=
 github.com/promptrails/guardrails v0.3.5/go.mod h1:aiof0STtx3xESlVFi6R9UQVbs/+gmWurfQESqnxKLlU=
-github.com/promptrails/langrails v1.1.3 h1:FLa/rC+BLeP5mZ1MF5hB3q+1/q5OwU7b2jnBuMGk9L8=
-github.com/promptrails/langrails v1.1.3/go.mod h1:dEfRoYW1pawOUO+EAjH4TdBmzDYz/nW7XqSghNt73kk=
+github.com/promptrails/langrails v1.1.4 h1:9gbn0SQsnzg0fJJW45jda9HybdkNekYfTYP/XmZm6fk=
+github.com/promptrails/langrails v1.1.4/go.mod h1:dEfRoYW1pawOUO+EAjH4TdBmzDYz/nW7XqSghNt73kk=
 github.com/promptrails/mediarails v0.2.5 h1:QrLF+hpQF6bAlszOujwaH8nmty95PkLga8Rl0BBj/AE=
 github.com/promptrails/mediarails v0.2.5/go.mod h1:5VTthUxcdG7M8kg9yuYpDJE7bWyFBOBAkX5EONJMr60=
 github.com/promptrails/memoryrails v0.3.4 h1:Deh2x0dfuiNrSAPrZu7E/Q3D7RCclsPx2lrYvttg9Kw=
