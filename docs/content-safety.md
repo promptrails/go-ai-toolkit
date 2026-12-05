@@ -161,3 +161,25 @@ guard := guardrails.New(
 ```
 
 See the [GuardRails LLM Guard docs](https://promptrails.github.io/guardrails/#/llm-guard) for setup instructions.
+
+## Reversible PII anonymization
+
+This toolkit's chat pipeline uses GuardRails v0.4 **reversible anonymization** so
+the model protects the user's PII without degrading the reply. Instead of a
+one-way redaction, each turn uses a per-request `Vault`:
+
+```go
+vault := guardrails.NewVault()
+anon := guardrails.New(
+    guardrails.WithScanner(scanners.NewSecrets(), guardrails.ActionRedact),
+    guardrails.WithScanner(scanners.NewAnonymize(vault), guardrails.ActionRedact),
+)
+
+llmInput := anon.Scan(ctx, userInput).Content // "email [EMAIL_1]" — no raw PII
+answer := callLLM(llmInput)                    // the model never sees the address
+reply := vault.Restore(answer)                 // the user's real email is restored
+```
+
+So the LLM, memory and chat history never hold raw PII, while the user still sees
+their own data in the reply. Bring a stronger detector (e.g. an ML model) with
+`scanners.NewAnonymize(vault, scanners.WithDetector(d))`.

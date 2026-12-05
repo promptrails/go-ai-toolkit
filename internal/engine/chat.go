@@ -107,8 +107,22 @@ func (c *Chat) Send(ctx context.Context, userInput string) (string, error) {
 		c.logger.Info("input redacted by guardrails")
 	}
 
+	// Reversible anonymization (GuardRails v0.4): the model is shown placeholders
+	// in place of the user's PII, and the real values are restored in the reply.
+	// Secrets are stripped entirely. The persisted/recalled copy (safeInput) stays
+	// redacted, so no raw PII is ever stored or fed back through memory.
+	vault := guardrails.NewVault()
+	anonGuard := guardrails.New(
+		guardrails.WithScanner(scanners.NewSecrets(), guardrails.ActionRedact),
+		guardrails.WithScanner(scanners.NewAnonymize(vault), guardrails.ActionRedact),
+	)
+	llmInput := anonGuard.Scan(ctx, userInput).Content
+	if vault.Len() > 0 {
+		c.logger.Info("input PII anonymized for the model", zap.Int("entities", vault.Len()))
+	}
+
 	// Build messages with history and memory context
-	msgs, err := c.buildMessages(ctx, safeInput)
+	msgs, err := c.buildMessages(ctx, llmInput)
 	if err != nil {
 		return "", err
 	}
@@ -168,8 +182,12 @@ func (c *Chat) Send(ctx context.Context, userInput string) (string, error) {
 
 	c.recordUsage(ctx, promptTokens, completionTokens)
 
+	// Restore the user's PII that was anonymized out of the prompt, so the reply
+	// shows their real values even though the model never saw them.
+	reply := vault.Restore(resp.Content)
+
 	// GuardRails: scan output
-	outputResult := c.guard.Scan(ctx, resp.Content)
+	outputResult := c.guard.Scan(ctx, reply)
 	safeOutput := outputResult.Content
 	if outputResult.Redacted {
 		c.logger.Info("output redacted by guardrails")

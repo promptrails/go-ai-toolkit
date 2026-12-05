@@ -111,3 +111,17 @@ defs = append(defs, langrails.ToolDefinition{
     }, []string{"prompt"}),
 })
 ```
+
+## Resilience
+
+Media APIs rate-limit and have transient outages, so each provider is wrapped
+with MediaRails v0.3 retry/backoff before it is handed to a tool:
+
+```go
+p = mediarails.WithRetry(p, mediarails.RetryOptions{MaxAttempts: 3})
+```
+
+A `429` or `5xx` is retried with exponential backoff; a `4xx` fails fast.
+MediaRails also offers `Fallback` across providers, `WithTimeout`, streaming
+(`StreamProvider`) and async webhooks (`WebhookProvider`) — see the
+[MediaRails docs](https://promptrails.github.io/mediarails).

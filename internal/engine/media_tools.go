@@ -40,6 +40,12 @@ func toolParams(properties map[string]any, required []string) json.RawMessage {
 	return b
 }
 
+// withResilience wraps a media provider with retry + backoff (MediaRails v0.3),
+// so a transient API failure (429/5xx) is retried before the tool call fails.
+func withResilience(p mediarails.Provider) mediarails.Provider {
+	return mediarails.WithRetry(p, mediarails.RetryOptions{MaxAttempts: 3})
+}
+
 // buildMediaTools creates media tool definitions and executor based on available API keys.
 func buildMediaTools(cfg *config.Config, logger *zap.Logger) *mediaToolKit {
 	funcs := map[string]tools.Func{}
@@ -49,7 +55,7 @@ func buildMediaTools(cfg *config.Config, logger *zap.Logger) *mediaToolKit {
 	{
 		p, err := media.New(media.OpenAIImage, cfg.APIKey)
 		if err == nil {
-			funcs["generate_image"] = makeImageTool(p)
+			funcs["generate_image"] = makeImageTool(withResilience(p))
 			defs = append(defs, langrails.ToolDefinition{
 				Name:        "generate_image",
 				Description: "Generate an image from a text description using DALL-E. Returns the image URL.",
@@ -66,7 +72,7 @@ func buildMediaTools(cfg *config.Config, logger *zap.Logger) *mediaToolKit {
 	if cfg.ElevenLabsAPIKey != "" {
 		p, err := media.New(media.ElevenLabs, cfg.ElevenLabsAPIKey)
 		if err == nil {
-			funcs["text_to_speech"] = makeTTSTool(p)
+			funcs["text_to_speech"] = makeTTSTool(withResilience(p))
 			defs = append(defs, langrails.ToolDefinition{
 				Name:        "text_to_speech",
 				Description: "Convert text to speech audio using ElevenLabs. Returns the audio URL.",
@@ -82,7 +88,7 @@ func buildMediaTools(cfg *config.Config, logger *zap.Logger) *mediaToolKit {
 	if cfg.FalAPIKey != "" {
 		p, err := media.New(media.Fal, cfg.FalAPIKey)
 		if err == nil {
-			funcs["generate_video"] = makeVideoTool(p)
+			funcs["generate_video"] = makeVideoTool(withResilience(p))
 			defs = append(defs, langrails.ToolDefinition{
 				Name:        "generate_video",
 				Description: "Generate a short video from a text description using Fal AI. Returns the video URL.",
