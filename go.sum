@@ -42,8 +42,8 @@ github.com/mattn/go-localereader v0.0.1 h1:ygSAOl7ZXTx4RdPYinUpg6W99U8jWvWi9Ye2J
 github.com/mattn/go-localereader v0.0.1/go.mod h1:8fBrzywKY7BI3czFoHkuzRoWE9C+EiG4R1k4Cjx5p88=
 github.com/mattn/go-runewidth v0.0.19 h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=
 github.com/mattn/go-runewidth v0.0.19/go.mod h1:XBkDxAl56ILZc9knddidhrOlY5R/pDhgLpndooCuJAs=
-github.com/mattn/go-sqlite3 v1.14.53 h1:mnTM0owzUMrKuLo+0w51NUiB0ir2Fo7kFXlPt/l3BGs=
-github.com/mattn/go-sqlite3 v1.14.53/go.mod h1:6JTjA44L93a0QCyJef5YvlPoKXntQPjzWv5gtm9sB6w=
+github.com/mattn/go-sqlite3 v1.14.55 h1:U2ipyCnQu8LPVzG8ukhA10DbSje3G/Dr9NOV4oGd31g=
+github.com/mattn/go-sqlite3 v1.14.55/go.mod h1:6JTjA44L93a0QCyJef5YvlPoKXntQPjzWv5gtm9sB6w=
 github.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6 h1:ZK8zHtRHOkbHy6Mmr5D264iyp3TiX5OmNcI5cIARiQI=
 github.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6/go.mod h1:CJlz5H+gyd6CUWT45Oy4q24RdLyn7Md9Vj2/ldJBSIo=
 github.com/muesli/cancelreader v0.2.2 h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=
@@ -54,8 +54,8 @@ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZb
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/promptrails/guardrails v0.4.0 h1:F8T1V3PnfrR0CoBGEkRnKCIyk+UmBbzPAVfu+562Oks=
 github.com/promptrails/guardrails v0.4.0/go.mod h1:aiof0STtx3xESlVFi6R9UQVbs/+gmWurfQESqnxKLlU=
-github.com/promptrails/langrails v1.2.0 h1:Gk3i4LaXiNBTbjA2FPaSLvqX+iqXq5NRZFOd4KbPvTY=
-github.com/promptrails/langrails v1.2.0/go.mod h1:dEfRoYW1pawOUO+EAjH4TdBmzDYz/nW7XqSghNt73kk=
+github.com/promptrails/langrails v1.3.0 h1:AndCX3ZPACf7JEcdMZeAsKfwC5yfCzObzo7qnsC21vQ=
+github.com/promptrails/langrails v1.3.0/go.mod h1:H9BVsS8VLlj66dEhX1xanfgvB6/Xnlxxa7DSlrUn7qQ=
 github.com/promptrails/mediarails v0.3.0 h1:XWMqv8/Lo+JhGi1ss5To24PIr/43goy6DsdW/wsMvRs=
 github.com/promptrails/mediarails v0.3.0/go.mod h1:5VTthUxcdG7M8kg9yuYpDJE7bWyFBOBAkX5EONJMr60=
 github.com/promptrails/memoryrails v0.4.0 h1:5+blXkKSttlfLrO2d4q0M9UQN3GnH/f/QyEvnFW5eQo=
