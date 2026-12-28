@@ -52,8 +52,8 @@ github.com/muesli/termenv v0.16.0 h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc
 github.com/muesli/termenv v0.16.0/go.mod h1:ZRfOIKPFDYQoDFF4Olj7/QJbW60Ol/kL1pU3VfY/Cnk=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
-github.com/promptrails/guardrails v0.4.0 h1:F8T1V3PnfrR0CoBGEkRnKCIyk+UmBbzPAVfu+562Oks=
-github.com/promptrails/guardrails v0.4.0/go.mod h1:aiof0STtx3xESlVFi6R9UQVbs/+gmWurfQESqnxKLlU=
+github.com/promptrails/guardrails v0.4.1 h1:SN8rjyskbLFQPis1J1YdY+YMHMG7727uypMZC9F4YZE=
+github.com/promptrails/guardrails v0.4.1/go.mod h1:qlQMXb/tFmI5pm2yc70onnnHNfDg5e6hJnU5YdjjiBE=
 github.com/promptrails/langrails v1.3.0 h1:AndCX3ZPACf7JEcdMZeAsKfwC5yfCzObzo7qnsC21vQ=
 github.com/promptrails/langrails v1.3.0/go.mod h1:H9BVsS8VLlj66dEhX1xanfgvB6/Xnlxxa7DSlrUn7qQ=
 github.com/promptrails/mediarails v0.3.0 h1:XWMqv8/Lo+JhGi1ss5To24PIr/43goy6DsdW/wsMvRs=

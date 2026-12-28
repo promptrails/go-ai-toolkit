@@ -9,7 +9,7 @@ require (
 	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/joho/godotenv v1.5.1
 	github.com/mattn/go-sqlite3 v1.14.55
-	github.com/promptrails/guardrails v0.4.0
+	github.com/promptrails/guardrails v0.4.1
 	github.com/promptrails/langrails v1.3.0
 	github.com/promptrails/mediarails v0.3.0
 	github.com/promptrails/memoryrails v0.4.0
